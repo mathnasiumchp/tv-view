@@ -31,8 +31,8 @@ export async function GET() {
 
   try {
     const [studentSchedule, instructorSchedule] = (await Promise.all([
-      getSheetData(process.env.GOOGLE_SHEET_ID!, "'Admin View'!Q3:AB"),
-      getSheetData(process.env.GOOGLE_SHEET_ID!, "'Admin View'!AD3:AG10"),
+      getSheetData(process.env.GOOGLE_SHEET_ID!, "'Admin View'!R3:AC"),
+      getSheetData(process.env.GOOGLE_SHEET_ID!, "'Admin View'!AE3:AF10"),
     ])) as [string[][], string[][]];
 
     return NextResponse.json({

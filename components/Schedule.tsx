@@ -33,13 +33,6 @@ export default function Schedule() {
         <span>{error}</span>
       ) : (
         instructorSchedule
-          .filter((item) => {
-            const hasStudents =
-              studentSchedule.filter(
-                (student) => student.instructor === item.instructor,
-              ).length > 0;
-            return hasStudents;
-          })
           .map((item, i) => {
             const { instructor } = item;
             const zone = zones[i];
@@ -54,6 +47,7 @@ export default function Schedule() {
               />
             );
           })
+          .filter((zone) => zone.props.students.length > 0) // Filter out zones with no students
       )}
     </div>
   );

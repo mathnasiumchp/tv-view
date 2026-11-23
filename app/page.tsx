@@ -1,7 +1,6 @@
 import ClockAndWeather from "@/components/ClockAndWeather";
 import Date from "@/components/Date";
 import Schedule from "@/components/Schedule";
-import Zone from "@/components/Zone";
 import Image from "next/image";
 
 export default function Home() {

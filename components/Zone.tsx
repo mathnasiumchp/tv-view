@@ -62,7 +62,7 @@ export default function Zone({
     "inline-block min-w-0 w-full py-2 px-3 text-xl font-semibold rounded-lg whitespace-nowrap overflow-hidden bg-gray-200 transition-all ease-in-out duration-500";
 
   return (
-    <div className="w-full min-h-10 rounded-lg overflow-hidden border shadow-md">
+    <div className="w-full min-h-10 rounded-lg overflow-hidden border shadow-md bg-background">
       <div
         className="flex flex-col justify-center items-center pt-3 pb-2"
         style={{ backgroundColor, color }}
@@ -79,7 +79,7 @@ export default function Zone({
           </span>
         </span>
       </div>
-      <div className="min-h-[235.92px] flex flex-col gap-3 p-3 bg-background">
+      <div className="min-h-[235.92px] flex flex-col gap-3 p-3">
         {/* Students attending for the current and next half hour */}
         {fullHourStudents.map((student, i) => {
           const { display_name } = student;
