@@ -3,6 +3,10 @@ import { InstructorSchedule, StudentSchedule } from "@/types/schedule";
 import { NextResponse } from "next/server";
 
 export async function GET() {
+  function removeEmojis(text: string): string {
+    return text.replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu, "").trim();
+  }
+
   function mapInstructorSchedule(rows: string[][]): InstructorSchedule[] {
     return rows.map((row) => ({
       label: row[0],
@@ -23,7 +27,7 @@ export async function GET() {
       end_time: new Date(row[6]),
       abbreviated_name: row[7],
       session_time: row[8],
-      display_name: row[9],
+      display_name: removeEmojis(row[9]),
       instructor: row[10],
       status: row[11],
     }));
