@@ -17,20 +17,22 @@ export async function GET() {
   }
 
   function mapStudentSchedule(rows: string[][]): StudentSchedule[] {
-    return rows.map((row) => ({
-      name: row[0],
-      start_time_raw: row[1],
-      end_time_raw: row[2],
-      delivery_method: row[3],
-      is_private_session: row[4] === "TRUE",
-      start_time: new Date(row[5]),
-      end_time: new Date(row[6]),
-      abbreviated_name: row[7],
-      session_time: row[8],
-      display_name: removeEmojis(row[9]),
-      instructor: row[10],
-      status: row[11],
-    }));
+    return rows
+      .filter((row) => row[0] !== "" && typeof row[9] === "string")
+      .map((row) => ({
+        name: row[0],
+        start_time_raw: row[1],
+        end_time_raw: row[2],
+        delivery_method: row[3],
+        is_private_session: row[4] === "TRUE",
+        start_time: new Date(row[5]),
+        end_time: new Date(row[6]),
+        abbreviated_name: row[7],
+        session_time: row[8],
+        display_name: removeEmojis(row[9]),
+        instructor: row[10],
+        status: row[11],
+      }));
   }
 
   try {
